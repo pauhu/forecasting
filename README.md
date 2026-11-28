@@ -17,7 +17,7 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 ## Utensils
 
-Empty templates and checks for the files the method names. Each check exits 0 when the records it reads are well formed and 1 otherwise. A check proves record format and links, not that the method is complete.
+Empty templates and checks for the files the method names. Each check prints PASS, FAIL or SKIP and exits 1 only on FAIL. SKIP means the record has no entries yet, so nothing was verified; on an empty template a PASS means there was no record to fail, not that the work was done. A check proves record format and links, not that the method is complete, and it never runs a test or reads a served copy.
 
 - `questions.md`: one entry per question, with its resolution source and date (YYYY-MM-DD).
 - `ledger.tsv`: forecasts, baselines, outcomes and corrections, append only (header only).
