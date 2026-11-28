@@ -15,6 +15,23 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 [METHOD.md](METHOD.md) is a step-by-step method you can run with your own tools, with checkable acceptance criteria and what each check does and does not prove.
 
+## Utensils
+
+Empty templates and checks for the files the method names. Every check exits 0 on pass and 1 on fail with one reason line.
+
+- `questions.md`: one entry per question, with its resolution source and date (YYYY-MM-DD).
+- `ledger.tsv`: forecasts, baselines, outcomes and corrections, append only (header only).
+- `baseline.md`: the naive baseline rule, written once.
+- `scoring.md`: the scoring rules, written before the first score.
+- `backtest/log.tsv`: one line per forecast date with the data cut-off used.
+- `summary.md`: scores by group with counts and the minimum count.
+- `checks/check-questions.sh`: fails a question with a blank field or a bad date.
+- `checks/check-ledger.sh`: fails a repeated id, a forecast with no baseline, or an outcome dated before its forecast.
+- `checks/check-backtest.sh`: fails a row whose data cut-off is later than its forecast date.
+- `checks/check-rules-written.sh`: fails a baseline or scoring rule with no rule text or written date.
+- `checks/check-summary.sh`: fails a group with no count, or a small group not marked as too small to judge.
+- `.github/workflows/checks.yml`: runs every script in `checks/` on push.
+
 ## The Pauhu Menu
 
 This repository is one item on [the Pauhu Menu](https://github.com/pauhu), which lists every Pauhu repository and the developer key terms in one place.
